@@ -3,25 +3,32 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 [![使用 Vercel 部署](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCareyWang%2Fregistry-webui&install-command=corepack%20enable%20%26%26%20pnpm%20install%20--frozen-lockfile&build-command=pnpm%20run%20build&output-directory=dist)
+[![部署到 Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2FCareyWang%2Fregistry-webui)
+[![部署到 Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https%3A%2F%2Fgithub.com%2FCareyWang%2Fregistry-webui)
 
 Registry Web UI 是一个纯浏览器端的 Docker Registry HTTP API V2 控制台。它可以浏览 repository 和 tag、查看 manifest、复制 pull 命令，并从前端直接发送带确认保护的 manifest 删除请求。
 
 运行链路里不再需要 Go 后端或 API 代理。浏览器会直接连接你在 UI 中配置的 Registry 端点，因此 Registry 必须允许来自 Web UI 来源的 CORS 请求。
 
-## 一键部署到 Vercel
+## 一键部署
 
-点击上方的 **使用 Vercel 部署** 按钮，可以把根目录下的 Vite 前端导入到 Vercel。
+点击上方任意部署按钮，可以把根目录下的 Vite 前端导入到目标平台。
 
-部署按钮会预填以下 Vercel 构建配置：
+如果平台要求确认构建配置，使用以下设置：
 
-| 配置项 | 值 |
-| --- | --- |
-| Root Directory | 仓库根目录 |
-| Install Command | `corepack enable && pnpm install --frozen-lockfile` |
-| Build Command | `pnpm run build` |
-| Output Directory | `dist` |
+| 平台 | 配置项 | 值 |
+| --- | --- | --- |
+| Vercel | Root Directory | 仓库根目录 |
+| Vercel | Install Command | `corepack enable && pnpm install --frozen-lockfile` |
+| Vercel | Build Command | `pnpm run build` |
+| Vercel | Output Directory | `dist` |
+| Cloudflare Workers | Build Command | `pnpm run build` |
+| Cloudflare Workers | Static Assets Directory | `dist` |
+| Netlify | Base Directory | 仓库根目录 |
+| Netlify | Build Command | `pnpm run build` |
+| Netlify | Publish Directory | `dist` |
 
-如果仓库是私有仓库，Vercel 需要先获得对应 GitHub 仓库的访问权限，部署按钮才能克隆和构建代码。
+如果仓库是私有仓库，目标平台需要先获得对应 GitHub 仓库的访问权限，部署按钮才能克隆和构建代码。Netlify 的部署按钮流程主要面向公开模板仓库；如果按钮无法读取私有仓库，请先授权仓库访问权限，再通过 Netlify 控制台导入。
 
 ## Registry 连接
 

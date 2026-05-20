@@ -3,25 +3,32 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCareyWang%2Fregistry-webui&install-command=corepack%20enable%20%26%26%20pnpm%20install%20--frozen-lockfile&build-command=pnpm%20run%20build&output-directory=dist)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2FCareyWang%2Fregistry-webui)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https%3A%2F%2Fgithub.com%2FCareyWang%2Fregistry-webui)
 
 Registry Web UI is a browser-only console for Docker Registry HTTP API V2. It browses repositories and tags, inspects manifests, copies pull commands, and sends guarded manifest delete requests directly from the frontend.
 
 There is no Go backend or API proxy in the runtime path. The browser connects to the Registry endpoint you configure in the UI, so the Registry must allow CORS from the Web UI origin.
 
-## One-click Vercel deploy
+## One-click deploy
 
-Click **Deploy with Vercel** above to import the Vite app into Vercel.
+Click a deploy button above to import the Vite app into the target platform.
 
-The deploy button pre-fills these Vercel build settings:
+Use these build settings if the platform asks you to confirm them:
 
-| Setting | Value |
-| --- | --- |
-| Root Directory | repository root |
-| Install Command | `corepack enable && pnpm install --frozen-lockfile` |
-| Build Command | `pnpm run build` |
-| Output Directory | `dist` |
+| Platform | Setting | Value |
+| --- | --- | --- |
+| Vercel | Root Directory | repository root |
+| Vercel | Install Command | `corepack enable && pnpm install --frozen-lockfile` |
+| Vercel | Build Command | `pnpm run build` |
+| Vercel | Output Directory | `dist` |
+| Cloudflare Workers | Build Command | `pnpm run build` |
+| Cloudflare Workers | Static Assets Directory | `dist` |
+| Netlify | Base Directory | repository root |
+| Netlify | Build Command | `pnpm run build` |
+| Netlify | Publish Directory | `dist` |
 
-For private repositories, Vercel must have access to the GitHub repository before the deploy button can clone and build it.
+For private repositories, the target platform must have access to the GitHub repository before the deploy button can clone and build it. Netlify's deploy button flow is primarily intended for public template repositories, so use Netlify's dashboard import flow after granting repository access if the button cannot read a private repository.
 
 ## Registry connection
 
